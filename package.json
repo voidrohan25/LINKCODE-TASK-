@@ -1,0 +1,12 @@
+{
+  "name": "findit-college-lost-and-found",
+  "version": "1.0.0",
+  "description": "FindIt - College Lost and Found Web Application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
