@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindIt — College Lost & Found Portal</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-icon">🔍</span>
+        <div>
+          <h1>FindIt</h1>
+          <span class="brand-sub">Campus Lost &amp; Found</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="open-post-btn" class="btn btn-primary">+ Report Item</button>
+
+        <div id="auth-buttons" class="auth-buttons">
+          <button id="open-login-btn" class="btn btn-outline">Log In</button>
+          <button id="open-register-btn" class="btn btn-secondary">Sign Up</button>
+        </div>
+
+        <div id="user-menu" class="user-menu hidden">
+          <span id="user-greeting" class="user-greeting"></span>
+          <button id="my-posts-btn" class="btn btn-outline btn-sm">My Posts</button>
+          <button id="logout-btn" class="btn btn-ghost btn-sm">Log Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h2>Lost something on campus? Found an item?</h2>
+        <p>Connect with fellow students to report lost belongings, return found items, and reunite campus property fast.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card stat-lost">
+          <span id="stat-lost" class="stat-num">0</span>
+          <span class="stat-label">Open Lost</span>
+        </div>
+        <div class="stat-card stat-found">
+          <span id="stat-found" class="stat-num">0</span>
+          <span class="stat-label">Open Found</span>
+        </div>
+        <div class="stat-card stat-claimed">
+          <span id="stat-claimed" class="stat-num">0</span>
+          <span class="stat-label">Reunited</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- Filter & Search Bar -->
+    <section class="controls-bar">
+      <div id="type-tabs" class="type-tabs">
+        <button class="tab-btn active" data-type="all">All Items</button>
+        <button class="tab-btn" data-type="lost">Lost</button>
+        <button class="tab-btn" data-type="found">Found</button>
+      </div>
+
+      <div class="filters-right">
+        <input
+          type="text"
+          id="search-input"
+          class="input search-input"
+          placeholder="Search item, location, description..."
+        />
+        <select id="category-filter" class="input select-input">
+          <option value="all">All Categories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="ID & Cards">ID &amp; Cards</option>
+          <option value="Books & Notes">Books &amp; Notes</option>
+          <option value="Accessories">Accessories</option>
+          <option value="Keys">Keys</option>
+          <option value="Clothing">Clothing</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="status-filter" class="input select-input">
+          <option value="all">All Status</option>
+          <option value="open">Open</option>
+          <option value="claimed">Claimed</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Items Grid -->
+    <section id="items-grid" class="items-grid"></section>
+    <div id="empty-state" class="empty-state hidden">
+      <p>No items match your current filters.</p>
+    </div>
+  </main>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="close-auth-modal" class="modal-close">&times;</button>
+      <div class="modal-tabs">
+        <button id="tab-login" class="modal-tab active">Log In</button>
+        <button id="tab-register" class="modal-tab">Sign Up</button>
+      </div>
+
+      <form id="login-form" class="form">
+        <label>College Email
+          <input type="email" id="login-email" class="input" placeholder="you@college.edu" required />
+        </label>
+        <label>Password
+          <input type="password" id="login-password" class="input" placeholder="Enter password" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Log In</button>
+      </form>
+
+      <form id="register-form" class="form hidden">
+        <label>Full Name
+          <input type="text" id="reg-name" class="input" placeholder="e.g. Aarav Sharma" required />
+        </label>
+        <label>College Email
+          <input type="email" id="reg-email" class="input" placeholder="you@college.edu" required />
+        </label>
+        <label>Student ID / Roll No.
+          <input type="text" id="reg-student-id" class="input" placeholder="e.g. CS2026-042" required />
+        </label>
+        <label>Password (min 6 chars)
+          <input type="password" id="reg-password" class="input" minlength="6" placeholder="Create password" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Report Item Modal -->
+  <div id="post-modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="close-post-modal" class="modal-close">&times;</button>
+      <h3 class="modal-title">Report Lost or Found Item</h3>
+      <form id="post-form" class="form">
+        <div class="form-row">
+          <label>Report Type
+            <select id="post-type" class="input" required>
+              <option value="lost">Lost Item</option>
+              <option value="found">Found Item</option>
+            </select>
+          </label>
+          <label>Category
+            <select id="post-category" class="input" required>
+              <option value="Electronics">Electronics</option>
+              <option value="ID & Cards">ID &amp; Cards</option>
+              <option value="Books & Notes">Books &amp; Notes</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Keys">Keys</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+        </div>
+        <label>Item Title
+          <input type="text" id="post-title" class="input" placeholder="e.g. Silver MacBook Charger" required />
+        </label>
+        <div class="form-row">
+          <label>Campus Location
+            <input type="text" id="post-location" class="input" placeholder="e.g. Library 2nd Floor" required />
+          </label>
+          <label>Date
+            <input type="date" id="post-date" class="input" required />
+          </label>
+        </div>
+        <label>Contact Info (Email or Phone)
+          <input type="text" id="post-contact" class="input" placeholder="Leave blank to use account email" />
+        </label>
+        <label>Description
+          <textarea id="post-description" class="input textarea" rows="3" placeholder="Color, brand, distinguishing marks..." required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Submit Report</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Item Detail Modal -->
+  <div id="detail-modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="close-detail-modal" class="modal-close">&times;</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/post.js"></script>
+  <script src="/js/feed.js"></script>
+</body>
+</html>
