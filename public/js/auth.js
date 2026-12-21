@@ -1,3 +1,4 @@
+// AUTH AND POST BY PATIL DEVYANI 
 (() => {
   const authModal = document.getElementById('auth-modal');
   const closeAuthModal = document.getElementById('close-auth-modal');
